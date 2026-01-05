@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}VIEW BOOK{% endblock %}
+{% block extra_css%} 
+<style>
+    body{
+        background-color: aliceblue;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <h2>BOOKS</h2>
+
+    <table border="1" cellspacing="0" cellpadding="1">
+        <tr >
+        <th>NAME</th>
+        <th>AUTHOR</th>
+        <th>PRICE</th>
+        <th>DESCRIPTION</th>
+        <th>ACTION</th>
+        <th>IMAGE</th>
+    </tr>
+    {% for i in b %}
+    <tr>
+        {% if i.cover %}
+        <td><img src="{{i.cover.url}}" width="100px"  height="100px" alt=""></td>
+        {% else %}
+        <td>No Image</td>
+        {% endif %}
+        <td>{{i.name}}</td>
+        <td>{{i.author}}</td>
+        <td>{{i.price}}</td>
+        <td>{{i.description}}</td>
+        <td><a href="{% url 'updatebook' i.id %}">Update Book</a>
+        <a href="{% url 'deletebook' i.id %}">Delete</a>
+        <a href="{% url 'add_cart' i.id %}">Add To Cart</a></td>
+    </tr>
+    {% endfor %}
+    </table>
+
+    <a href="{% url 'logout' %}">logout</a>
+{% endblock %}

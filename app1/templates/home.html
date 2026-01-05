@@ -1,0 +1,25 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block title %}HOME{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'home.css' %}">
+{% endblock %}
+
+
+{% block content %}
+    <h1>HOME PAGE</h1>
+
+    <br>
+    <a href="{% url 'viewbook' %}">SHOW BOOKS</a> <br> <br>
+
+    <a href="{% url 'about' %}">About</a> <br>
+
+    <br>
+    <a href="{% url 'createbook' %}">Create Book</a>
+    <br> <br>
+    <a href="{% url 'register' %}">REGISTER USER</a> <br> <br>
+    <a href="{% url 'login' %}">LOGIN USER</a> <br><br>
+    <a href="{% url 'viewcart' %}">view cart</a>
+{% endblock %}

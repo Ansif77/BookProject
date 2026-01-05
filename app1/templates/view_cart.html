@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>CART</h1>
+    <table border="1">
+        <tr>
+            <th>BOOK</th>
+            <th>QUANTITY</th>
+            <th>PRICE</th>
+            <th>ACTIONS</th>
+        </tr>
+        {% for i in book %}
+        <tr>
+            <td>{{i.book.name}}</td>
+            <td>{{i.quantity}}</td>
+            <td>{{i.book.price}}</td>
+            <td><a href="{% url 'buynow' i.id %}">Buy Now</a></td>
+
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
